@@ -1,4 +1,4 @@
-# 部署与升级指南
+﻿# 部署与升级指南
 
 本文介绍 ChatGPT2API 的常见部署方式，以及后续升级项目时需要保留的数据和执行步骤。
 
@@ -33,7 +33,7 @@ git --version
 适合不需要 WARP / FlareSolverr 清障的场景。
 
 ```bash
-git clone git@github.com:yinxinhai0128/chatgpt2api.git
+git clone git@github.com:yinxinhai0128/image2api.git
 cd chatgpt2api
 ```
 
@@ -136,7 +136,7 @@ docker compose -f docker-compose.warp.yml down
 后端：
 
 ```bash
-git clone git@github.com:yinxinhai0128/chatgpt2api.git
+git clone git@github.com:yinxinhai0128/image2api.git
 cd chatgpt2api
 uv sync
 uv run main.py

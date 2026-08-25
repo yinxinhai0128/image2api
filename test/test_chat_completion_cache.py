@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import unittest
 from unittest import mock
@@ -238,14 +238,14 @@ class ChatCompletionCacheTests(unittest.TestCase):
 
     def test_output_sanitizer_removes_chatgpt_annotation_markup(self) -> None:
         text = (
-            "Repo: \ue200url\ue202yinxinhai0128/chatgpt2api"
-            "\ue202https://github.com/yinxinhai0128/chatgpt2api\ue201 "
+            "Repo: \ue200url\ue202yinxinhai0128/image2api"
+            "\ue202https://github.com/yinxinhai0128/image2api\ue201 "
             "details \ue200cite\ue202turn0search0\ue201."
         )
 
         self.assertEqual(
             sanitize_output_text(text),
-            "Repo: yinxinhai0128/chatgpt2api (https://github.com/yinxinhai0128/chatgpt2api) details.",
+            "Repo: yinxinhai0128/image2api (https://github.com/yinxinhai0128/image2api) details.",
         )
 
     def test_output_sanitizer_preserves_annotated_entity_text(self) -> None:

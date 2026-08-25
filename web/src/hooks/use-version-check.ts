@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -7,9 +7,9 @@ import webConfig from "@/constants/common-env";
 import { parseChangelog, type ReleaseInfo } from "@/lib/release";
 
 const latestVersionUrl =
-  "https://raw.githubusercontent.com/yinxinhai0128/chatgpt2api/main/VERSION";
+  "https://raw.githubusercontent.com/yinxinhai0128/image2api/main/VERSION";
 const latestChangelogUrl =
-  "https://raw.githubusercontent.com/yinxinhai0128/chatgpt2api/main/CHANGELOG.md";
+  "https://raw.githubusercontent.com/yinxinhai0128/image2api/main/CHANGELOG.md";
 
 function readLocalReleases(): ReleaseInfo[] {
   return JSON.parse(process.env.NEXT_PUBLIC_APP_RELEASES || "[]");

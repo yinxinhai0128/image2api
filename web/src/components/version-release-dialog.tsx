@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import type { ReactNode } from "react";
 
@@ -96,7 +96,7 @@ export function VersionReleaseDialog({ className }: { className?: string }) {
             ))}
           </div>
           <Button variant="outline" size="sm" asChild>
-            <a href="https://github.com/yinxinhai0128/chatgpt2api" target="_blank" rel="noreferrer">
+            <a href="https://github.com/yinxinhai0128/image2api" target="_blank" rel="noreferrer">
               前往 GitHub 更新
             </a>
           </Button>

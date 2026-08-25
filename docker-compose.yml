@@ -1,6 +1,6 @@
-services:
+﻿services:
   app:
-    image: ghcr.io/yinxinhai0128/chatgpt2api:latest
+    image: ghcr.io/yinxinhai0128/image2api:latest
     container_name: chatgpt2api
     restart: unless-stopped
     ports:

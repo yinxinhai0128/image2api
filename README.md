@@ -1,4 +1,4 @@
-<h1 align="center">ChatGPT2API</h1>
+﻿<h1 align="center">ChatGPT2API</h1>
 
 
 <p align="center">ChatGPT2API 主要是对 ChatGPT 官网相关能力进行逆向整理与封装，提供面向 ChatGPT 图片生成、图片编辑、多图组图编辑场景的 OpenAI 兼容图片 API / 代理，并集成在线画图、号池管理、多种账号导入方式与 Docker 自托管部署能力。</p>
@@ -21,7 +21,7 @@
 ### Docker 运行
 
 ```bash
-git clone git@github.com:yinxinhai0128/chatgpt2api.git
+git clone git@github.com:yinxinhai0128/image2api.git
 cd chatgpt2api
 docker compose up -d
 ```
@@ -58,7 +58,7 @@ docker compose -f docker-compose.warp.yml up -d --build
 启动后端：
 
 ```bash
-git clone git@github.com:yinxinhai0128/chatgpt2api.git
+git clone git@github.com:yinxinhai0128/image2api.git
 cd chatgpt2api
 uv sync
 uv run main.py
@@ -75,7 +75,7 @@ bun run dev
 后续更新新版本：
 
 ```bash
-docker pull ghcr.io/yinxinhai0128/chatgpt2api:latest
+docker pull ghcr.io/yinxinhai0128/image2api:latest
 docker-compose down
 docker-compose up -d
 
