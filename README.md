@@ -1,7 +1,7 @@
-﻿<h1 align="center">ChatGPT2API</h1>
+<h1 align="center">Image2API</h1>
 
 
-<p align="center">ChatGPT2API 主要是对 ChatGPT 官网相关能力进行逆向整理与封装，提供面向 ChatGPT 图片生成、图片编辑、多图组图编辑场景的 OpenAI 兼容图片 API / 代理，并集成在线画图、号池管理、多种账号导入方式与 Docker 自托管部署能力。</p>
+<p align="center">Image2API 主要是对 ChatGPT 官网相关能力进行逆向整理与封装，提供面向 ChatGPT 图片生成、图片编辑、多图组图编辑场景的 OpenAI 兼容图片 API / 代理，并集成在线画图、号池管理、多种账号导入方式与 Docker 自托管部署能力。</p>
 
 > [!WARNING]
 > 免责声明：
@@ -22,11 +22,11 @@
 
 ```bash
 git clone git@github.com:yinxinhai0128/image2api.git
-cd chatgpt2api
+cd image2api
 docker compose up -d
 ```
 
-启动前请先在 `config.json` 中设置 `auth-key`，也可以在 `docker-compose.yml` 中通过 `CHATGPT2API_AUTH_KEY` 覆盖。
+启动前请先在 `config.json` 中设置 `auth-key`，也可以在 `docker-compose.yml` 中通过 `IMAGE2API_AUTH_KEY` 覆盖。
 
 - Web 面板：`http://localhost:3000`
 - API 地址：`http://localhost:3000/v1`
@@ -47,7 +47,7 @@ docker compose -f docker-compose.warp.yml up -d --build
 - `privoxy`：把 WARP SOCKS5 转成 HTTP 代理。
 - `flaresolverr`：刷新 Cloudflare clearance。
 - `init-config`：幂等写入 `proxy_runtime` 默认配置。
-- `app`：启动 ChatGPT2API 主服务。
+- `app`：启动 Image2API 主服务。
 
 默认只让上游 OpenAI / ChatGPT 请求走稳定代理，账号邮箱、CPA 等辅助链路不会被强制接管。账号自身配置的代理优先级最高，其次是稳定代理运行时，再其次是显式代理和旧版全局代理。
 
@@ -59,7 +59,7 @@ docker compose -f docker-compose.warp.yml up -d --build
 
 ```bash
 git clone git@github.com:yinxinhai0128/image2api.git
-cd chatgpt2api
+cd image2api
 uv sync
 uv run main.py
 ```
@@ -67,7 +67,7 @@ uv run main.py
 启动前端：
 
 ```bash
-cd chatgpt2api/web
+cd image2api/web
 bun install
 bun run dev
 ```

@@ -1,33 +1,33 @@
 services:
   init-config:
     image: python:3.13-alpine
-    container_name: chatgpt2api-warp-init
+    container_name: image2api-warp-init
     working_dir: /app
     volumes:
       - ./config.json:/app/config.json
       - ./scripts:/app/scripts:ro
     environment:
-      CHATGPT2API_CONFIG_FILE: /app/config.json
-      CHATGPT2API_PROXY_RUNTIME_ENABLED: ${CHATGPT2API_PROXY_RUNTIME_ENABLED:-true}
-      CHATGPT2API_PROXY_RUNTIME_EGRESS_MODE: ${CHATGPT2API_PROXY_RUNTIME_EGRESS_MODE:-single_proxy}
-      CHATGPT2API_PROXY_RUNTIME_PROXY_URL: ${CHATGPT2API_PROXY_RUNTIME_PROXY_URL:-http://privoxy:8118}
-      CHATGPT2API_PROXY_RUNTIME_RESOURCE_PROXY_URL: ${CHATGPT2API_PROXY_RUNTIME_RESOURCE_PROXY_URL:-}
-      CHATGPT2API_PROXY_RUNTIME_SKIP_SSL_VERIFY: ${CHATGPT2API_PROXY_RUNTIME_SKIP_SSL_VERIFY:-false}
-      CHATGPT2API_PROXY_RUNTIME_RESET_STATUS_CODES: ${CHATGPT2API_PROXY_RUNTIME_RESET_STATUS_CODES:-403}
-      CHATGPT2API_PROXY_RUNTIME_CLEARANCE_ENABLED: ${CHATGPT2API_PROXY_RUNTIME_CLEARANCE_ENABLED:-true}
-      CHATGPT2API_PROXY_RUNTIME_CLEARANCE_MODE: ${CHATGPT2API_PROXY_RUNTIME_CLEARANCE_MODE:-flaresolverr}
-      CHATGPT2API_PROXY_RUNTIME_CLEARANCE_TIMEOUT_SEC: ${CHATGPT2API_PROXY_RUNTIME_CLEARANCE_TIMEOUT_SEC:-60}
-      CHATGPT2API_PROXY_RUNTIME_CLEARANCE_REFRESH_INTERVAL: ${CHATGPT2API_PROXY_RUNTIME_CLEARANCE_REFRESH_INTERVAL:-3600}
-      CHATGPT2API_PROXY_RUNTIME_WARM_UP_ON_START: ${CHATGPT2API_PROXY_RUNTIME_WARM_UP_ON_START:-false}
-      CHATGPT2API_PROXY_RUNTIME_BROWSER: ${CHATGPT2API_PROXY_RUNTIME_BROWSER:-chrome}
-      CHATGPT2API_PROXY_RUNTIME_USER_AGENT: ${CHATGPT2API_PROXY_RUNTIME_USER_AGENT:-}
-      CHATGPT2API_FLARESOLVERR_URL: ${CHATGPT2API_FLARESOLVERR_URL:-http://flaresolverr:8191}
+      IMAGE2API_CONFIG_FILE: /app/config.json
+      IMAGE2API_PROXY_RUNTIME_ENABLED: ${IMAGE2API_PROXY_RUNTIME_ENABLED:-true}
+      IMAGE2API_PROXY_RUNTIME_EGRESS_MODE: ${IMAGE2API_PROXY_RUNTIME_EGRESS_MODE:-single_proxy}
+      IMAGE2API_PROXY_RUNTIME_PROXY_URL: ${IMAGE2API_PROXY_RUNTIME_PROXY_URL:-http://privoxy:8118}
+      IMAGE2API_PROXY_RUNTIME_RESOURCE_PROXY_URL: ${IMAGE2API_PROXY_RUNTIME_RESOURCE_PROXY_URL:-}
+      IMAGE2API_PROXY_RUNTIME_SKIP_SSL_VERIFY: ${IMAGE2API_PROXY_RUNTIME_SKIP_SSL_VERIFY:-false}
+      IMAGE2API_PROXY_RUNTIME_RESET_STATUS_CODES: ${IMAGE2API_PROXY_RUNTIME_RESET_STATUS_CODES:-403}
+      IMAGE2API_PROXY_RUNTIME_CLEARANCE_ENABLED: ${IMAGE2API_PROXY_RUNTIME_CLEARANCE_ENABLED:-true}
+      IMAGE2API_PROXY_RUNTIME_CLEARANCE_MODE: ${IMAGE2API_PROXY_RUNTIME_CLEARANCE_MODE:-flaresolverr}
+      IMAGE2API_PROXY_RUNTIME_CLEARANCE_TIMEOUT_SEC: ${IMAGE2API_PROXY_RUNTIME_CLEARANCE_TIMEOUT_SEC:-60}
+      IMAGE2API_PROXY_RUNTIME_CLEARANCE_REFRESH_INTERVAL: ${IMAGE2API_PROXY_RUNTIME_CLEARANCE_REFRESH_INTERVAL:-3600}
+      IMAGE2API_PROXY_RUNTIME_WARM_UP_ON_START: ${IMAGE2API_PROXY_RUNTIME_WARM_UP_ON_START:-false}
+      IMAGE2API_PROXY_RUNTIME_BROWSER: ${IMAGE2API_PROXY_RUNTIME_BROWSER:-chrome}
+      IMAGE2API_PROXY_RUNTIME_USER_AGENT: ${IMAGE2API_PROXY_RUNTIME_USER_AGENT:-}
+      IMAGE2API_FLARESOLVERR_URL: ${IMAGE2API_FLARESOLVERR_URL:-http://flaresolverr:8191}
     command: ["python3", "/app/scripts/init_proxy_config.py"]
     restart: "no"
 
   warp-proxy:
     image: caomingjun/warp:latest
-    container_name: chatgpt2api-warp-proxy
+    container_name: image2api-warp-proxy
     restart: unless-stopped
     environment:
       WARP_SLEEP: "2"
@@ -50,7 +50,7 @@ services:
 
   privoxy:
     image: vimagick/privoxy:latest
-    container_name: chatgpt2api-privoxy
+    container_name: image2api-privoxy
     restart: unless-stopped
     depends_on:
       warp-proxy:
@@ -68,7 +68,7 @@ services:
 
   flaresolverr:
     image: ghcr.io/flaresolverr/flaresolverr:latest
-    container_name: chatgpt2api-flaresolverr
+    container_name: image2api-flaresolverr
     restart: unless-stopped
     environment:
       LOG_LEVEL: ${FLARESOLVERR_LOG_LEVEL:-info}
@@ -86,8 +86,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: chatgpt2api:warp
-    container_name: chatgpt2api-warp
+    image: image2api:warp
+    container_name: image2api-warp
     restart: unless-stopped
     depends_on:
       init-config:
@@ -97,12 +97,12 @@ services:
       flaresolverr:
         condition: service_started
     ports:
-      - "${CHATGPT2API_PORT:-3000}:80"
+      - "${IMAGE2API_PORT:-3000}:80"
     volumes:
       - ./data:/app/data
       - ./config.json:/app/config.json
     environment:
       STORAGE_BACKEND: ${STORAGE_BACKEND:-json}
       DATABASE_URL: ${DATABASE_URL:-}
-      CHATGPT2API_AUTH_KEY: ${CHATGPT2API_AUTH_KEY:-}
-      CHATGPT2API_BASE_URL: ${CHATGPT2API_BASE_URL:-}
+      IMAGE2API_AUTH_KEY: ${IMAGE2API_AUTH_KEY:-}
+      IMAGE2API_BASE_URL: ${IMAGE2API_BASE_URL:-}

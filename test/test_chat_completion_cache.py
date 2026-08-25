@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import unittest
 from unittest import mock
@@ -270,8 +270,8 @@ class ChatCompletionCacheTests(unittest.TestCase):
 
     def test_stream_sanitizer_does_not_emit_partial_annotation_or_repeat_prefix(self) -> None:
         events = [
-            {"p": "/message/content/parts/0", "o": "append", "v": "Repo: \ue200url\ue202chat"},
-            {"p": "/message/content/parts/0", "o": "append", "v": "gpt2api\ue202turn0search0\ue201 done \ue200cite\ue202turn0\ue201."},
+            {"p": "/message/content/parts/0", "o": "append", "v": "Repo: \ue200url\ue202image2"},
+            {"p": "/message/content/parts/0", "o": "append", "v": "api\ue202turn0search0\ue201 done \ue200cite\ue202turn0\ue201."},
             "[DONE]",
         ]
         payloads = [json.dumps(event, ensure_ascii=False) if isinstance(event, dict) else event for event in events]
@@ -281,7 +281,7 @@ class ChatCompletionCacheTests(unittest.TestCase):
             if event.get("type") == "conversation.delta"
         ]
 
-        self.assertEqual("".join(deltas), "Repo: chatgpt2api done.")
+        self.assertEqual("".join(deltas), "Repo: image2api done.")
         self.assertFalse(any("\ue200" in delta or "\ue202" in delta or "\ue201" in delta for delta in deltas))
 
     def test_stream_ignores_internal_tool_recipient_messages(self) -> None:

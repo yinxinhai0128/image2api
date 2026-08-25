@@ -151,9 +151,9 @@ class WebDAVClient:
             return {"ok": False, "status": 0, "error": "WebDAV URL is required"}
         if urlparse(self.url).scheme not in {"http", "https"}:
             return {"ok": False, "status": 0, "error": "invalid WebDAV URL"}
-        test_rel = ".chatgpt2api_webdav_test.txt"
+        test_rel = ".image2api_webdav_test.txt"
         try:
-            self.put(test_rel, b"chatgpt2api webdav test\n", content_type="text/plain")
+            self.put(test_rel, b"image2api webdav test\n", content_type="text/plain")
             self.delete(test_rel)
             return {"ok": True, "status": 200, "error": None}
         except ImageStorageError as exc:

@@ -1,7 +1,7 @@
-﻿services:
+services:
   app:
     image: ghcr.io/yinxinhai0128/image2api:latest
-    container_name: chatgpt2api
+    container_name: image2api
     restart: unless-stopped
     ports:
       - "3000:80"
@@ -23,7 +23,7 @@
       # - GIT_FILE_PATH=accounts.json
       
       # 认证密钥 (可选，覆盖 config.json)
-      # - CHATGPT2API_AUTH_KEY=your_secret_key
+      # - IMAGE2API_AUTH_KEY=your_secret_key
       
       # 基础 URL (可选)
-      # - CHATGPT2API_BASE_URL=https://your-domain.com
+      # - IMAGE2API_BASE_URL=https://your-domain.com

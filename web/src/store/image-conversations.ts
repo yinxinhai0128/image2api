@@ -63,7 +63,7 @@ export type ImageConversationStats = {
 };
 
 const imageConversationStorage = localforage.createInstance({
-  name: "chatgpt2api",
+  name: "image2api",
   storeName: "image_conversations",
 });
 

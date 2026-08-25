@@ -47,13 +47,13 @@ import {
   type StoredReferenceImage,
 } from "@/store/image-conversations";
 
-const ACTIVE_CONVERSATION_STORAGE_KEY = "chatgpt2api:image_active_conversation_id";
-const IMAGE_RATIO_STORAGE_KEY = "chatgpt2api:image_last_ratio";
-const IMAGE_TIER_STORAGE_KEY = "chatgpt2api:image_last_tier";
-const IMAGE_QUALITY_STORAGE_KEY = "chatgpt2api:image_last_quality";
-const IMAGE_MODEL_STORAGE_KEY = "chatgpt2api:image_last_model";
-const IMAGE_COUNT_STORAGE_KEY = "chatgpt2api:image_last_count";
-const SCROLL_POSITIONS_STORAGE_KEY = "chatgpt2api:image_scroll_positions";
+const ACTIVE_CONVERSATION_STORAGE_KEY = "image2api:image_active_conversation_id";
+const IMAGE_RATIO_STORAGE_KEY = "image2api:image_last_ratio";
+const IMAGE_TIER_STORAGE_KEY = "image2api:image_last_tier";
+const IMAGE_QUALITY_STORAGE_KEY = "image2api:image_last_quality";
+const IMAGE_MODEL_STORAGE_KEY = "image2api:image_last_model";
+const IMAGE_COUNT_STORAGE_KEY = "image2api:image_last_count";
+const SCROLL_POSITIONS_STORAGE_KEY = "image2api:image_scroll_positions";
 const SCROLL_TO_LATEST_THRESHOLD = 160;
 
 function loadScrollPositions(): Map<string, number> {

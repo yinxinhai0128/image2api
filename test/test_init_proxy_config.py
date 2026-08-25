@@ -25,7 +25,7 @@ class InitProxyConfigTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "config.json"
             path.write_text(json.dumps({"auth-key": "secret", "proxy": ""}), encoding="utf-8")
-            with patch.dict(os.environ, {"CHATGPT2API_CONFIG_FILE": str(path)}, clear=False):
+            with patch.dict(os.environ, {"IMAGE2API_CONFIG_FILE": str(path)}, clear=False):
                 self.assertEqual(module.main(), 0)
 
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -60,7 +60,7 @@ class InitProxyConfigTests(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
-            with patch.dict(os.environ, {"CHATGPT2API_CONFIG_FILE": str(path)}, clear=False):
+            with patch.dict(os.environ, {"IMAGE2API_CONFIG_FILE": str(path)}, clear=False):
                 self.assertEqual(module.main(), 0)
 
             runtime = json.loads(path.read_text(encoding="utf-8"))["proxy_runtime"]
@@ -79,9 +79,9 @@ class InitProxyConfigTests(unittest.TestCase):
             with patch.dict(
                 os.environ,
                 {
-                    "CHATGPT2API_CONFIG_FILE": str(path),
-                    "CHATGPT2API_PROXY_RUNTIME_ENABLED": "false",
-                    "CHATGPT2API_PROXY_RUNTIME_CLEARANCE_ENABLED": "false",
+                    "IMAGE2API_CONFIG_FILE": str(path),
+                    "IMAGE2API_PROXY_RUNTIME_ENABLED": "false",
+                    "IMAGE2API_PROXY_RUNTIME_CLEARANCE_ENABLED": "false",
                 },
                 clear=False,
             ):
@@ -104,7 +104,7 @@ class InitProxyConfigTests(unittest.TestCase):
                     raise OSError(errno.EBUSY, "Device or resource busy")
                 return original_replace(self, target)
 
-            with patch.dict(os.environ, {"CHATGPT2API_CONFIG_FILE": str(path)}, clear=False):
+            with patch.dict(os.environ, {"IMAGE2API_CONFIG_FILE": str(path)}, clear=False):
                 with patch.object(Path, "replace", replace_with_ebusy):
                     self.assertEqual(module.main(), 0)
 

@@ -1,4 +1,4 @@
-﻿{
+{
   "auth-key": "",
   "refresh_account_interval_minute": 5,
   "image_retention_days": 15,
@@ -43,7 +43,7 @@
   "image_parallel_generation": true,
   "image_poll_interval_secs": 10,
   "image_poll_initial_wait_secs": 10,
-  "image_storage": { "enabled": false, "mode": "local", "webdav_url": "", "webdav_username": "", "webdav_password": "", "webdav_root_path": "chatgpt2api/images", "public_base_url": "" },
+  "image_storage": { "enabled": false, "mode": "local", "webdav_url": "", "webdav_username": "", "webdav_password": "", "webdav_root_path": "image2api/images", "public_base_url": "" },
   "image_min_free_mb": 500,
   "chat_completion_cache": {
     "enabled": true, "ttl_seconds": 60, "max_entries": 256, "dedupe_inflight": true,

@@ -9,7 +9,7 @@ export type EditableFileDraft = {
 };
 
 const editableFileStorage = localforage.createInstance({
-  name: "chatgpt2api",
+  name: "image2api",
   storeName: "editable_file_history",
 });
 
